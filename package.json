@@ -1,0 +1,14 @@
+{
+  "name": "lease-vs-buy-car",
+  "version": "1.0.0",
+  "description": "Lease, finance or pay cash: compare true cost over the same number of years.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/lease-vs-buy-car/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}

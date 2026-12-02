@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" style="--accent:#a16207">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car Lease vs Buy · Free Open-Source Calculator</title>
+<meta name="description" content="Lease, finance or pay cash: compare true cost over the same number of years.">
+<meta property="og:title" content="Car Lease vs Buy">
+<meta property="og:description" content="Lease, finance or pay cash: compare true cost over the same number of years.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/lease-vs-buy-car/">
+<meta property="og:image" content="https://essa-shakeel.github.io/lease-vs-buy-car/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/lease-vs-buy-car/assets/og.png">
+<meta name="theme-color" content="#a16207">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a16207'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#93 · Everyday Money</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/lease-vs-buy-car">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Car Lease vs Buy</h1>
+    <p class="lead">Lease, finance or pay cash: compare true cost over the same number of years.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Comparison</h2>
+      <p class="muted">Defaults are a compact SUV quoted in Ontario, bought or leased on the same negotiated price.</p>
+      <div class="row">
+        <label class="field"><span>Years to compare</span><input type="number" name="years" value="3" min="1" max="10" step="1"></label>
+        <label class="field"><span>Sales tax (%)</span><input type="number" name="tax" value="13" min="0" step="any"><small>HST in Ontario.</small></label>
+      </div>
+      <label class="field"><span>Return on cash you keep (%)</span><input type="number" name="returnRate" value="4" min="0" step="any"><small>What the money would earn elsewhere.</small></label>
+      <h3>Lease</h3>
+      <div class="row">
+        <label class="field"><span>MSRP ($)</span><input type="number" name="msrp" value="41000" min="0" step="any"></label>
+        <label class="field"><span>Negotiated cap cost ($)</span><input type="number" name="cap" value="38500" min="0" step="any"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Residual (% of MSRP)</span><input type="number" name="residualPct" value="58" min="0" max="100" step="any"></label>
+        <label class="field"><span>Lease rate (APR %)</span><input type="number" name="leaseApr" value="5.4" min="0" step="any"><small>Money factor = APR / 2400.</small></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Term (months)</span><input type="number" name="leaseTerm" value="36" min="1" step="1"></label>
+        <label class="field"><span>Down at signing ($)</span><input type="number" name="leaseDown" value="0" min="0" step="any"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Fees per lease ($)</span><input type="number" name="fees" value="895" min="0" step="any"><small>Acquisition and admin fees.</small></label>
+        <label class="field"><span>Km allowance (per year)</span><input type="number" name="allowance" value="20000" min="0" step="any"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>You drive (km per year)</span><input type="number" name="leaseKm" value="18000" min="0" step="any"></label>
+        <label class="field"><span>Overage ($ per km)</span><input type="number" name="overageRate" value="0.15" min="0" step="any"></label>
+      </div>
+      <h3>Buy</h3>
+      <div class="row">
+        <label class="field"><span>Negotiated price ($)</span><input type="number" name="price" value="38500" min="0" step="any"></label>
+        <label class="field"><span>Down payment ($)</span><input type="number" name="buyDown" value="5000" min="0" step="any"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Loan rate (APR %)</span><input type="number" name="loanApr" value="6.99" min="0" step="any"><small>For a cash purchase, set the down payment to the full price.</small></label>
+        <label class="field"><span>Loan term (months)</span><input type="number" name="loanTerm" value="60" min="0" step="1"></label>
+      </div>
+      <label class="field"><span>Expected resale after the comparison ($)</span><input type="number" name="resale" value="23000" min="0" step="any"></label>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <div class="chart"><canvas id="chart" role="img" aria-label="Line chart of the net cost of leasing, financing and paying cash, year by year"></canvas></div>
+      <div id="table"></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>A lease payment is <code>(cap cost - residual) / term + (cap cost + residual) x money factor</code>, where the money factor is <code>APR / 2400</code>. At 4.8% APR the factor is 0.002. Tax is added to each payment and to the fees.</p>
+    <p>Each lease cycle also charges the down payment at signing, the fees, and any km overage. The overage is <code>(km per year - allowance) x term / 12 x rate per km</code>. A lease returns the car, so it has no resale value.</p>
+    <p>Buying is <code>cash out - resale</code>. Cash out is the down payment plus the loan payments made, plus the balance still owed when you sell. Tax is charged on the full price. Resale follows a steady decline from the price to the resale value you enter.</p>
+    <p>Growth lost is the return on money tied up in a down payment or a cash purchase, compounded for the years compared. The chart shows each option's net cost after 1 to N years.</p>
+    <p>Limits: insurance, maintenance and fuel are left out because they are similar for each option. Lease down payments earn no return here. Figures are editable; verify them for the current year, including HST and the lease terms on your quote.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/lease-vs-buy-car">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Compares a lease, a bank loan and a cash purchase over the same number of years",
+    "Lease payments use the depreciation charge plus the money factor (APR / 2400), with tax",
+    "Counts lease fees, cap-cost down payments and km overage for each lease cycle",
+    "Subtracts resale value and adds the return you give up on cash",
+    "Year-by-year chart and table that show which option is cheapest at each point"
+  ],
+  "how": "Lease payment is `(cap cost - residual) / term + (cap cost + residual) x (APR / 2400)`, plus tax. Buying is `cash out - resale + growth lost`, where cash out is the down payment, loan payments made and the balance still owed. Loan payments use the standard annuity formula `P x r / (1 - (1 + r)^-n)` with `r = APR / 12`.",
+  "topics": ["car-leasing", "car-loans", "personal-finance", "canada"]
+}
